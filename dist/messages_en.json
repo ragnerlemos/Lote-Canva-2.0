@@ -1,0 +1,34 @@
+{
+  "+ZHEPT": {
+    "defaultMessage": "Campo {number}",
+    "description": "Título da coluna de dados"
+  },
+  "3826qX": {
+    "defaultMessage": "Não foi possível carregar as páginas do design.",
+    "description": "Falha ao carregar o resumo das páginas"
+  },
+  "4ts3I5": {
+    "defaultMessage": "Marcador {number}",
+    "description": "Opção de marcador para atribuir frases"
+  },
+  "9fKrg4": {
+    "defaultMessage": "Substituição de frases",
+    "description": "Título da configuração da substituição em lote"
+  },
+  "BDhM7K": {
+    "defaultMessage": "Selecione o marcador de destino",
+    "description": "Opção vazia no destino das frases"
+  },
+  "J8Pr+P": {
+    "defaultMessage": "Página atual",
+    "description": "Escopo de substituição na página atual"
+  },
+  "l75+So": {
+    "defaultMessage": "Falha no processamento.",
+    "description": "Erro durante a substituição em lote"
+  },
+  "zObXnk": {
+    "defaultMessage": "Todas as páginas",
+    "description": "Escopo de substituição em todas as páginas"
+  }
+}
