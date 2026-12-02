@@ -1,0 +1,265 @@
+/* Scroll container */
+.scrollContainer {
+  box-sizing: border-box;
+  overflow-y: scroll;
+  height: 100%;
+  padding-top: var(--ui-kit-space-200);
+  padding-right: var(--ui-kit-space-200);
+  padding-bottom: var(--ui-kit-space-200);
+
+  /* for firefox */
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-kit-color-content-placeholder-fg) transparent;
+}
+
+.scrollContainer::-webkit-scrollbar {
+  position: absolute;
+  width: var(--ui-kit-base-unit);
+  height: 0;
+}
+
+.scrollContainer::-webkit-scrollbar-track {
+  background: transparent;
+  width: var(--ui-kit-base-unit);
+  margin-top: var(--ui-kit-space-100);
+  margin-bottom: var(--ui-kit-space-100);
+}
+
+.scrollContainer::-webkit-scrollbar-thumb {
+  border-radius: var(--ui-kit-radius-element-standard);
+  background: var(--ui-kit-color-content-placeholder-fg);
+  visibility: hidden;
+}
+
+.scrollContainer:hover::-webkit-scrollbar-thumb,
+.scrollContainer:focus::-webkit-scrollbar-thumb,
+.scrollContainer:focus-within::-webkit-scrollbar-thumb {
+  visibility: visible;
+}
+
+.markerField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-kit-space-100);
+  padding: var(--ui-kit-space-200);
+  border: 1px solid #8b3dff;
+  border-radius: 12px;
+  background: #f7f0ff;
+}
+
+.markerHeader,
+.markerActions,
+.sourceButtons,
+.actionButtons,
+.assignPhrases,
+.tableTitle,
+.previewTopBar,
+.previewFooter,
+.dataModalHeader,
+.dataModalActions,
+.dataTableActions,
+.dataModalFooter {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-kit-space-100);
+}
+
+.markerHeader,
+.tableTitle,
+.previewTopBar {
+  justify-content: space-between;
+}
+
+.markerField[draggable="true"] {
+  cursor: grab;
+}
+
+.markerActions {
+  flex-shrink: 0;
+}
+
+.sourceButtons,
+.actionButtons {
+  width: 100%;
+}
+
+.sourceButtons {
+  flex-direction: column;
+}
+
+.sourceButtons > *,
+.actionButtons > * {
+  min-width: 0;
+}
+
+.assignPhrases {
+  flex-direction: column;
+}
+
+.dataModalOverlay {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: flex;
+  background: rgb(28 30 36 / 55%);
+}
+
+.dataModal {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  background: #fff;
+  color: #202124;
+}
+
+.dataModalHeader {
+  min-height: 56px;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e0e2e6;
+}
+
+.dataModalHeader > :nth-child(2) {
+  text-align: center;
+  font-weight: 600;
+}
+
+.dataModalBody {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: var(--ui-kit-space-200);
+  overflow: auto;
+  padding: var(--ui-kit-space-200);
+}
+
+.dataSourceHelp {
+  padding: var(--ui-kit-space-100);
+  background: #f5f6f7;
+  border-radius: 8px;
+}
+
+.dataTableSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-kit-space-100);
+}
+
+.dataTableActions {
+  flex-wrap: wrap;
+}
+
+.tableScroll {
+  flex: 1;
+  max-width: 100%;
+  overflow: auto;
+}
+
+.dataTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dataTable th,
+.dataTable td {
+  min-width: 110px;
+  padding: 5px;
+  border: 1px solid #d5d9e0;
+  text-align: left;
+}
+
+.dataTable th {
+  background: #f0f1f3;
+  font-weight: 600;
+}
+
+.dataTable th:first-child {
+  min-width: 28px;
+  width: 28px;
+  text-align: center;
+}
+
+.dataModalFooter {
+  min-height: 56px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-top: 1px solid #e0e2e6;
+}
+
+.previewOverlay {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: rgb(26 28 34 / 94%);
+  color: #fff;
+}
+
+.previewTopBar {
+  min-height: 56px;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgb(255 255 255 / 15%);
+}
+
+.previewTopBar > :nth-child(2) {
+  text-align: center;
+}
+
+.previewHeading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.previewCanvasArea {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 16px;
+}
+
+.previewContent {
+  display: flex;
+  max-width: 100%;
+  max-height: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  overflow: auto;
+}
+
+.previewCanvas {
+  position: relative;
+  width: min(100%, 680px);
+  max-height: 100%;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 8px 32px rgb(0 0 0 / 35%);
+}
+
+.previewTextElement {
+  position: absolute;
+  overflow: hidden;
+  color: #202124;
+  font-family: Arial, sans-serif;
+  font-size: clamp(7px, 1.7vw, 18px);
+  line-height: 1.2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.previewFooter {
+  min-height: 56px;
+  justify-content: center;
+  padding: 8px;
+  border-top: 1px solid rgb(255 255 255 / 15%);
+}
